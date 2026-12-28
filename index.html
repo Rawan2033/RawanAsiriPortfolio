@@ -1,379 +1,136 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rawan Asiri | Portfolio</title>
-  <meta name="description" content="Portfolio website for Rawan Asiri, Computer Science graduate, full-stack developer, and UI/UX enthusiast.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="assets/butterfly-icon.png?v=3">
-  <link rel="stylesheet" href="styles.css?v=3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawan Asiri | Business &amp; Systems Analysis | Digital Products &amp; Applied AI</title>
+<script>
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let preference;
+try { preference = localStorage.getItem('theme') } catch {}
+function applyTheme() {
+  document.documentElement.dataset.theme = preference || (systemTheme.matches ? 'dark' : 'light');
+}
+applyTheme();
+</script>
+<link rel="stylesheet" href="styles.css">
+<script defer src="projects.js"></script>
+<script defer src="script.js"></script>
 </head>
-<body>
-  <div class="page-shell">
-    <header class="site-header">
-      <nav class="navbar">
-        <a class="brand" href="#home">Rawan Asiri</a>
-        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-          <span></span>
-          <span></span>
-        </button>
-        <div class="nav-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-    </header>
+<body id="home">
+<header><div class="wrap bar">
+<a class="brand" href="#home">Rawan Asiri</a>
+<button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<nav id="links"><a href="#academic">Education</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<button id="theme" aria-label="Dark mode" aria-pressed="false"><span>☼ Light</span><span>☾ Dark</span></button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div>
 
-    <main>
-      <section class="hero section" id="home">
-        <div class="hero-copy">
-          <h1>Hi, I'm Rawan Asiri</h1>
-          <p class="hero-subtitle">Computer Science Graduate from KFUPM | Full-Stack Developer | Data & UX Enthusiast</p>
-          <p class="hero-intro">
-            Computer Science graduate with honors from KFUPM, experienced in full-stack development, 
-            data-driven solutions, and digital product development. I build web and mobile applications, 
-            backend systems, and practical software solutions that translate complex requirements into clear and
-            usable products.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#projects">View My Work</a>
-            <a class="button secondary" href="#contact">Contact Me</a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="portrait-card">
-            <div class="portrait-glow"></div>
-            <div class="portrait-frame">
-              <div class="portrait-placeholder">
-                <div class="portrait-ring"></div>
-                <img class="portrait-image" src="assets/rawan-hero.jpg" alt="Rawan Asiri portrait">
-              </div>
-            </div>
-          </div>
-          <div class="floating-card floating-card-top">
-            <strong>Computer Science</strong>
-            <span>Structured solutions for real requirements</span>
-          </div>
-          <div class="floating-card floating-card-bottom">
-            <strong>Data Management</strong>
-            <span>Turning ideas and information into useful digital solutions</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section about-section" id="about">
-        <div class="section-heading">
-          <p class="eyebrow">About</p>
-          <h2>Building practical digital products with clarity and care</h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-copy card">
-            <ul class="feature-list">
-              <li>Turning complex requirements into structured solutions</li>
-              <li>Building web and mobile applications</li>
-              <li>Working with data to support informed solutions</li>
-              <li>Learning quickly and contributing to impactful digital products</li>
-            </ul>
-          </div>
-          <div class="highlights-card card">
-            <h3>Highlights</h3>
-            <div class="highlight-grid">
-              <div class="highlight-item">Computer Science Graduate</div>
-              <div class="highlight-item">Full-Stack Development</div>
-              <div class="highlight-item">Data Analysis and Management</div>
-              <div class="highlight-item">Digital Solutions</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section skills-section" id="skills">
-        <div class="section-heading">
-          <p class="eyebrow">Skills</p>
-          <h2>Where technology, data, and usability come together</h2>
-        </div>
-        <div class="skills-grid">
-          <article class="skill-card card">
-            <h3>Software Development</h3>
-            <div class="skill-tags">
-              <span>Full-Stack Development</span>
-              <span>Flutter</span>
-              <span>FastAPI</span>
-              <span>Web Applications</span>
-              <span>Mobile Applications</span>
-            </div>
-          </article>
-          <article class="skill-card card">
-            <h3>Usability Engineering &amp; UX</h3>
-            <div class="skill-tags">
-              <span>User-Centered Solutions</span>
-              <span>Product Thinking</span>
-              <span>Usability Testing</span>
-              <span>Wireframing & Prototyping</span>
-            </div>
-          </article>
-          <article class="skill-card card">
-            <h3>Data &amp; Systems</h3>
-            <div class="skill-tags">
-              <span>Data Analysis</span>
-              <span>Data Management</span>
-              <span>Data Visualization</span>
-              <span>Database Design</span>
-            </div>
-          </article>
-          <article class="skill-card card">
-            <h3>Professional Strengths</h3>
-            <div class="skill-tags">
-              <span>Problem Solving</span>
-              <span>Leadership</span>
-              <span>Adaptability</span>
-              <span>Continuous Learning</span>
-              <span>Analytical Thinking</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section projects-section" id="projects">
-        <div class="section-heading">
-          <p class="eyebrow">Projects</p>
-          <h2>Selected work across software, data, and systems</h2>
-        </div>
-
-        <div class="featured-projects">
-          <article class="project-card featured card">
-            <div class="project-copy">
-              <div class="project-badge">Featured Case Study</div>
-              <h3>Ziyarati - Smart Visit Tracking System</h3>
-              <p class="project-subtitle">2025 | Full-Stack Mobile Development | Flutter, FastAPI, MySQL</p>
-              <p>
-                A smart visit tracking and scheduling system designed to support high-level visits through live
-                agenda management, verified status updates, and improved coordination between stakeholders.
-              </p>
-              <ul class="feature-list compact">
-                <li>Live agenda management</li>
-                <li>Visit tracking and scheduling</li>
-                <li>Verified status updates</li>
-                <li>Geolocation-supported workflow</li>
-              </ul>
-              <div class="tag-row">
-                <span>Flutter</span>
-                <span>FastAPI</span>
-                <span>MySQL</span>
-              </div>
-            </div>
-            <div class="project-media">
-              <div class="carousel">
-                <button class="carousel-button prev" type="button" aria-label="Previous slide">&#8249;</button>
-                <div class="carousel-track">
-                  <div class="carousel-slide active image-slide">
-                    <img src="assets/ziyarati-01.jpg" alt="Ziyarati mobile app showcase">
-                    <div class="slide-caption">Project Overview</div>
-                  </div>
-                  <div class="carousel-slide image-slide">
-                    <img src="assets/ziyarati-02-login.png" alt="Ziyarati splash, sign up, and login screens">
-                    <div class="slide-caption">Onboarding flow: splash, sign up, and login</div>
-                  </div>
-                  <div class="carousel-slide image-slide">
-                    <img src="assets/ziyarati-03-admin.png" alt="Ziyarati admin dashboard and management views">
-                    <div class="slide-caption">Admin dashboard, user management, and visit management</div>
-                  </div>
-                  <div class="carousel-slide image-slide">
-                    <img src="assets/ziyarati-04-create-visit.png" alt="Ziyarati create visit screens">
-                    <div class="slide-caption">Representative guide workflow for creating visits</div>
-                  </div>
-                  <div class="carousel-slide image-slide">
-                    <img src="assets/ziyarati-05-confirm-visit.png" alt="Ziyarati venue confirmation and agenda creation screens">
-                    <div class="slide-caption">Venue setup, time confirmation, and agenda creation</div>
-                  </div>
-                  <div class="carousel-slide image-slide">
-                    <img src="assets/ziyarati-06-live-agenda.png" alt="Ziyarati live agenda and tracking screens">
-                    <div class="slide-caption">Live agenda timeline and tracking map experience</div>
-                  </div>
-                </div>
-                <button class="carousel-button next" type="button" aria-label="Next slide">&#8250;</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card featured card">
-            <div class="project-copy">
-              <div class="project-badge">Featured Case Study</div>
-              <h3>Smart Monitoring Platform for Solar Panels Cleaning</h3>
-              <p class="project-subtitle">2026 | Interdisciplinary Capstone Senior Project | IoT, Cloud Dashboard, LLM Insights</p>
-              <p>
-                An interdisciplinary senior project focused on improving solar panel efficiency through an
-                autonomous, waterless cleaning system. Rawan's contribution centered on the software side,
-                including a cloud-based IoT monitoring framework, real-time dashboard visualization, and an
-                LLM-powered insight module.
-              </p>
-              <ul class="feature-list compact">
-                <li>IoT monitoring framework</li>
-                <li>Cloud-based dashboard</li>
-                <li>Real-time analytics</li>
-                <li>Operational trend analysis</li>
-              </ul>
-              <div class="tag-row">
-                <span>IoT</span>
-                <span>Cloud</span>
-                <span>Analytics</span>
-                <span>LLM</span>
-              </div>
-            </div>
-            <div class="project-media">
-              <div class="carousel">
-                <button class="carousel-button prev" type="button" aria-label="Previous slide">&#8249;</button>
-                <div class="carousel-track">
-                  <div class="carousel-slide active image-slide">
-                    <img src="assets/smart-monitoring-01-overview.png" alt="Smart Monitoring Platform overview showcase">
-                    <div class="slide-caption">Project Overview</div>
-                  </div>
-                  <div class="carousel-slide image-slide">
-                    <img src="assets/smart-monitoring-04-live-dashboard.png" alt="Smart Monitoring Platform live dashboard and AI insights">
-                    <div class="slide-caption">Live dashboard with sensor monitoring, cleaning activity, and AI-generated insights</div>
-                  </div>
-                  <div class="carousel-slide image-slide">
-                    <img src="assets/smart-monitoring-03-historical-data.png" alt="Smart Monitoring Platform historical data analytics screen">
-                    <div class="slide-caption">Historical data analysis with trend summaries and event timeline tracking</div>
-                  </div>
-                  <div class="carousel-slide image-slide">
-                    <img src="assets/smart-monitoring-05-eds-awareness.png" alt="Smart Monitoring Platform EDS awareness and applications views">
-                    <div class="slide-caption">EDS awareness content, use cases, and comparison with alternative cleaning methods</div>
-                  </div>
-                  <div class="carousel-slide image-slide">
-                    <img src="assets/smart-monitoring-02-eds-hub.png" alt="Smart Monitoring Platform EDS Hub screen">
-                    <div class="slide-caption">EDS Hub with technical resources, sensor topics, and maintenance guidance</div>
-                  </div>
-                </div>
-                <button class="carousel-button next" type="button" aria-label="Next slide">&#8250;</button>
-              </div>
-              <div class="project-media-actions">
-                <a class="button primary" href="assets/smart-monitoring-demo.mp4" target="_blank" rel="noreferrer">Watch the Demo</a>
-                <a class="button secondary" href="https://www.figma.com/design/BksayiCwf0eCKooHCamP4i/EDS-Platform?node-id=6-63&t=CoyvbbR0DXpmUDLS-1" target="_blank" rel="noreferrer">Checkout the Prototype</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="project-grid">
-          <article class="project-card card">
-            <div class="project-inline-media">
-              <img src="assets/ux-research-overview.png" alt="Civil Affairs digital services UX research case study overview">
-            </div>
-            <div class="project-media-actions compact-actions">
-              <a class="button secondary" href="https://www.figma.com/design/BRpeN32aeeRliHevUvdLyC/SWE422-project?node-id=1-5&t=6o0oU" target="_blank" rel="noreferrer">Checkout the Prototype</a>
-            </div>
-            <h3>Civil Affairs Digital Services</h3>
-            <p class="project-subtitle">2026 | UX Research &amp; Prototyping | User Journey Mapping</p>
-            <p>Conducted full UX research and developed a prototype concept to help users identify the correct Civil Affairs service and complete tasks efficiently.</p>
-            <div class="tag-row">
-              <span>UX Research</span>
-              <span>Prototyping</span>
-              <span>User Journey Mapping</span>
-            </div>
-          </article>
-
-          <article class="project-card card">
-            <div class="project-inline-media">
-              <img src="assets/internatlas-overview.png" alt="InternAtlas internship discovery and tracking platform overview">
-            </div>
-            <div class="project-media-actions compact-actions">
-              <a class="button primary" href="assets/internatlas-demo.mp4" target="_blank" rel="noreferrer">Watch the Demo</a>
-              <a class="button secondary" href="https://www.figma.com/design/zmroVmQ0sIHfSCYk5mHwzW/InternAtlas-Wireframe?node-id=0-1&t=foyyBc0NmObtuhEm-1" target="_blank" rel="noreferrer">Checkout the Prototype</a>
-            </div>
-            <h3>InternAtlas - Internship Discovery &amp; Tracking Platform</h3>
-            <p class="project-subtitle">2025 | Full-Stack Web Engineering | React, Node.js, MongoDB</p>
-            <p>A crowd-sourced platform for internship discovery, company evaluations, and structured application tracking.</p>
-            <div class="tag-row">
-              <span>React</span>
-              <span>Node.js</span>
-              <span>MongoDB</span>
-            </div>
-          </article>
-
-          <article class="project-card card">
-            <div class="project-inline-media">
-              <img src="assets/railway-compass-overview.png" alt="Railway Compass reservation portal overview">
-            </div>
-            <div class="project-media-actions compact-actions">
-              <a class="button primary" href="assets/railway-compass-demo.mp4" target="_blank" rel="noreferrer">Watch the Demo</a>
-              <a class="button secondary" href="https://www.figma.com/design/agwyiz7bPeYTqX2Fm4y9qL/ICS-321-Project?node-id=0-1&t=tRUTZLDiGpjZ8kWe-1" target="_blank" rel="noreferrer">Checkout the Prototype</a>
-            </div>
-            <h3>Railway Compass System</h3>
-            <p class="project-subtitle">2024 | Relational Database Design &amp; Optimization | Python, SQLite</p>
-            <p>A reservation portal built around solid relational design, structured storage, and core booking workflows.</p>
-            <div class="tag-row">
-              <span>Python</span>
-              <span>SQLite</span>
-              <span>Database Design</span>
-            </div>
-          </article>
-
-          <article class="project-card card">
-            <h3>Customer Churn Analytics &amp; Big Data Pipeline</h3>
-            <p class="project-subtitle">2025 | Data Analytics &amp; Business Intelligence | Pandas, Tableau, Data Modeling</p>
-            <p>A data-driven analytics project for identifying churn patterns, retention risks, and business insights through dashboards and modeled datasets.</p>
-            <div class="tag-row">
-              <span>Pandas</span>
-              <span>Tableau</span>
-              <span>Data Modeling</span>
-            </div>
-          </article>
-
-          <article class="project-card card">
-            <div class="project-inline-media">
-              <img src="assets/SleepDisorderAnalytics.png" alt="Sleep Disorder Prediction and Lifestyle Analytics project dashboard overview">
-            </div>
-            <h3>Sleep Disorder Prediction &amp; Lifestyle Analytics</h3>
-            <p class="project-subtitle">2023 | Machine Learning &amp; Data Analytics | Python, Pandas, Scikit-learn</p>
-            <p>A machine learning project focused on analyzing sleep health and lifestyle data to identify patterns associated with insomnia and sleep apnea. The project included data cleaning, exploratory analysis, visualization, and comparison of multiple classification models, with the Decision Tree achieving 91.15% accuracy.</p>
-            <div class="tag-row">
-              <span>Python</span>
-              <span>Pandas</span>
-              <span>Scikit-learn</span>
-              <span>Matplotlib</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section contact-section" id="contact">
-        <div class="contact-card card">
-          <div class="section-heading left">
-            <p class="eyebrow">Contact</p>
-            <h2>Let's connect</h2>
-          </div>
-          <div class="contact-grid">
-            <a class="contact-item" href="mailto:rawanasiri10@gmail.com">
-              <span class="contact-icon">@</span>
-              <span>rawanasiri10@gmail.com</span>
-            </a>
-            <a class="contact-item" href="https://linkedin.com/in/rawanahmadasiri" target="_blank" rel="noreferrer">
-              <span class="contact-icon">in</span>
-              <span>linkedin.com/in/rawanahmadasiri</span>
-            </a>
-            <a class="contact-item" href="tel:+966556691929">
-              <span class="contact-icon">Tel</span>
-              <span>+966 55 669 1929</span>
-            </a>
-          </div>
-          <div class="hero-actions">
-            <a class="button primary" href="mailto:rawanasiri10@gmail.com">Email Me</a>
-            <a class="button secondary" href="https://linkedin.com/in/rawanahmadasiri" target="_blank" rel="noreferrer">Connect on LinkedIn</a>
-            <a class="button ghost" href="tel:+966556691929">Call</a>
-          </div>
-        </div>
-      </section>
-    </main>
+<h1>Business &amp; <span>Systems Analysis |</span> <span>Digital Products</span> <span>&amp; Applied AI</span></h1>
+<p>I’m a Computer Science graduate from KFUPM. I work with stakeholders to clarify business needs, turn them into system requirements, and design workflows people can use. I build and evaluate digital solutions using software, data analytics, and AI.</p>
+<div class="actions"><a class="action" href="#projects">View Projects ↓</a><a href="#contact">Contact ↘</a></div>
+</div>
+<div class="orbit">
+<svg class="journey" viewBox="0 0 540 490" role="img" aria-label="Rawan Asiri surrounded by Business Needs, System Workflows, and Applied AI">
+  <defs>
+    <clipPath id="portrait-frame">
+      <circle cx="270" cy="235" r="162"/>
+      <rect x="196" width="148" height="150"/>
+    </clipPath>
+    <filter id="edge-mask">
+      <feMorphology in="SourceAlpha" operator="erode" radius="1.45"/>
+      <feComposite in="SourceGraphic" operator="in"/>
+    </filter>
+    <path id="route" d="M128.58 93.58 A200 200 0 1 1 411.42 376.42 A200 200 0 1 1 128.58 93.58"/>
+  </defs>
+  <use href="#route" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".65"/>
+  <g class="traveler">
+    <path d="M411.42 376.42 A200 200 0 0 1 270 435" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="270" cy="435" r="9"/>
+  </g>
+  <circle cx="270" cy="235" r="162" fill="#bde2ff"/>
+  <g clip-path="url(#portrait-frame)">
+    <image href="assets/rawan-cutout.png" x="112" y="12" width="316" height="397" filter="url(#edge-mask)"/>
+  </g>
+  <g class="stop">
+    <circle cx="128.58" cy="93.58" r="6"/>
+    <text x="100" y="46">Business Needs</text>
+  </g>
+  <g class="stop midway">
+    <circle cx="411.42" cy="93.58" r="6"/>
+    <text x="436" y="24">System<tspan x="436" dy="28">Workflows</tspan></text>
+  </g>
+  <g class="stop end">
+    <circle cx="270" cy="435" r="6"/>
+    <text x="270" y="477">Applied AI</text>
+  </g>
+</svg>
+<button id="orbit-toggle" aria-label="Pause orbit" title="Pause orbit">
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+    <path class="pause" d="M3 2h4v14H3zm8 0h4v14h-4z"/>
+    <path class="play" d="M4 2v14l12-7z"/>
+  </svg>
+</button>
+</div>
+</section>
+<section id="academic">
+<h2>Academic Foundations</h2>
+<article class="degree">
+  <div>
+    <h3>B.Sc. in Computer Science</h3>
+    <p>King Fahd University of Petroleum &amp; Minerals (KFUPM)</p>
+    <small>Graduated May 2026</small>
   </div>
-
-  <script src="script.js?v=5"></script>
+  <div class="campus"><img src="assets/kfupm.png" alt="KFUPM’s clock tower above the campus buildings"></div>
+</article>
+<div class="leadership" role="group" aria-label="Campus Leadership">
+<div class="leader-copy">
+<div><h3>Vice President, Event Management Committee</h3>KFUPM Female Computer Club<br><small>Jan 2024 – Feb 2025</small></div>
+<div class="timeline">Committee Member → Vice President</div>
+<p>I led the committee and coordinated workshops and bootcamps.</p>
+<div class="facts"><span><b>20</b>Committee members</span><span><b>10+</b>Technical events and workshops</span></div>
+</div>
+<div class="photos">
+<figure><img src="assets/AI_Bootcamp.webp" alt="AI Bootcamp group gathered in front of a classroom projection screen"><figcaption>AI Bootcamp</figcaption></figure>
+<figure><img src="assets/UX_workshop.webp" alt="A participant holding a UI/UX Workshop badge at the event"><figcaption>UI/UX Workshop</figcaption></figure>
+</div>
+</div>
+</section>
+<section id="experience"><h2>Featured Experience</h2>
+<div class="features">
+<article class="panel" tabindex="0">
+<img src="assets/Aramco_Internship.webp" alt="Rawan presenting the mobile app with a microphone beside the Aramco SAIL wordmark">
+<small>Internship · Jun 2025 – Aug 2025</small>
+<h3>Saudi Aramco SAIL</h3><strong>Software Engineering Intern</strong>
+<p>I worked with Corporate Protocol stakeholders to translate visit-coordination needs into functional requirements and system workflows.</p>
+<p>I built Ziyarati’s live agenda in Flutter, integrated FastAPI endpoints for scheduling and real-time updates, and helped implement role-based access.</p>
+<a id="sail-case" href="#project/ziyarati">View Ziyarati case study</a>
+</article>
+<article class="panel samsung" tabindex="0">
+<img src="assets/Samsung_Immersive.webp" alt="Misk Skills, Immersive × Samsung — Artificial intelligence">
+<small>Professional development · Jul 2026 – Sep 2026</small>
+<div class="program"><h3>Samsung Innovation Campus</h3><a href="https://www.credential.net/0c73fa67-ab97-4486-a121-742c15b9162c#acc.9FHSnaiu" target="_blank" rel="noopener"><img width="80" height="80" src="assets/samsung-badge.png" alt="Verify Samsung Innovation Campus AI Course graduate badge"></a></div><strong>AI Program · Samsung &amp; Misk Foundation</strong>
+<p>I completed <b>215 hours of AI training</b> covering machine learning, LLM engineering, and data science.</p>
+<p>For our insurance fraud capstone, I compared models and evaluated how well they identified fraudulent claims. Our team used TreeSHAP to show reviewers which factors drove each XGBoost risk score.</p>
+<a href="https://www.credential.net/0c73fa67-ab97-4486-a121-742c15b9162c#acc.9FHSnaiu" target="_blank" rel="noopener">Verify credential ↗</a>
+</article>
+</div></section>
+<section id="skills"><h2>Skills Stack</h2><div id="stack"></div></section>
+<section id="projects"><h2>Projects</h2><div id="cards"></div></section>
+</main>
+<footer id="contact" class="wrap"><div class="contact"><div><h2>Contact</h2>
+<p>I’m open to AI initiatives, digital transformation projects, and technical collaborations. If you’re working on something in these areas, I’d love to connect.</p></div><div class="contacts"><a href="mailto:rawanasiri10@gmail.com">rawanasiri10@gmail.com ↗</a><a href="https://linkedin.com/in/rawanahmadasiri" target="_blank" rel="noopener">LinkedIn ↗</a><a href="tel:+966556691929">+966 55 669 1929 ↗</a></div></div>
+<div class="bottom">Rawan Asiri <a href="#home">Back to top ↑</a></div></footer>
+<dialog aria-labelledby="caseName">
+<div class="toolbar"><strong id="caseName"></strong><button id="closeCase" autofocus>Close ×</button></div>
+<div class="deck" tabindex="0" role="region" aria-label="Slide and transcript">
+<div id="slide"></div>
+<div id="index" role="group" aria-label="Choose slide"></div>
+<details id="notes"><summary>Slide transcript</summary><p></p></details>
+</div>
+<div class="controls"><button id="prev" aria-label="Previous slide">← Previous</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next slide">Next →</button></div>
+</dialog>
 </body>
 </html>

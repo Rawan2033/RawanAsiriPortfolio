@@ -1,43 +1,202 @@
-const navToggle = document.querySelector(".nav-toggle");
-const navLinks = document.querySelector(".nav-links");
-
-if (navToggle && navLinks) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      navToggle.setAttribute("aria-expanded", "false");
-    });
-  });
+﻿const $ = selector => document.querySelector(selector);
+const theme = $('#theme');
+function syncTheme() {
+  applyTheme();
+  theme.setAttribute('aria-pressed', document.documentElement.dataset.theme === 'dark');
 }
+syncTheme();
+systemTheme.onchange = syncTheme;
+theme.onclick = () => {
+  preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', preference) } catch {}
+  syncTheme();
+};
 
-window.addEventListener("load", () => {
-  document.querySelectorAll(".carousel").forEach((carousel) => {
-    const slides = Array.from(carousel.querySelectorAll(".carousel-slide"));
-    const prev = carousel.querySelector(".prev");
-    const next = carousel.querySelector(".next");
-    let index = 0;
-
-    const render = () => {
-      slides.forEach((slide, slideIndex) => {
-        slide.classList.toggle("active", slideIndex === index);
-      });
-    };
-
-    prev?.addEventListener("click", () => {
-      index = (index - 1 + slides.length) % slides.length;
-      render();
-    });
-
-    next?.addEventListener("click", () => {
-      index = (index + 1) % slides.length;
-      render();
-    });
-
-    render();
-  });
+const menu = $('#menu');
+function markSection() {
+  const hash = location.hash.startsWith('#project/') ? '#projects' : location.hash;
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === hash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', open);
+  $('#links').classList.toggle('open', open);
+}
+menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', event => {
+  if (event.target !== menu) toggleMenu(false);
 });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+
+// Metadata is local plain text, including titles with ampersands.
+const escapeText = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const orbitToggle = $('#orbit-toggle');
+orbitToggle.onclick = () => {
+  const paused = $('.orbit').classList.toggle('paused');
+  orbitToggle.title = paused ? 'Play orbit' : 'Pause orbit';
+  orbitToggle.setAttribute('aria-label', orbitToggle.title);
+};
+
+const skills = [
+  ['Systems Analysis & Digital Transformation', 'Requirements Gathering & Analysis, Business Process Analysis, Process Mapping, Functional Requirements, System Workflows, Stakeholder Communication, Technical Documentation'],
+  ['Artificial Intelligence & Machine Learning', 'Scikit-learn, XGBoost, LightGBM, SHAP, Predictive Modeling, LLM Applications'],
+  ['Software Development & System Integration', 'Python, Java, JavaScript, FastAPI, React, Node.js, Flutter, REST APIs'],
+  ['Data Analytics & Business Intelligence', 'SQL, Pandas, Tableau, Data Visualization, Data Modeling, Data Cleaning'],
+  ['Cloud, Infrastructure & Databases', 'Google Cloud Platform (GCP), Docker, Terraform, MySQL, MongoDB, SQLite']
+];
+const chips = items => items.map(item => `<span>${escapeText(item)}</span>`).join('');
+const toolsByGroup = [
+  [],
+  ['Scikit-learn', 'XGBoost'],
+  ['React', 'Flutter', 'Python'],
+  ['Pandas', 'Tableau'],
+  ['Docker', 'Google Cloud', 'MySQL']
+];
+function skillIcons(i) {
+  if (i === 0) return `<svg viewBox="0 0 96 36" width="96" height="36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <rect x="2" y="10" width="21" height="16" rx="3"/><path d="M23 18h12l13-13 13 13-13 13-13-13M61 18h12m-5-5 5 5-5 5"/>
+    <rect x="74" y="10" width="20" height="16" rx="3"/>
+  </svg>`;
+  return toolsByGroup[i].map(name => {
+    const slug = name.toLowerCase().replace(/[- ]/g, '');
+    return `<img src="assets/tool-${slug}.png" alt="${name}" title="${name}">`;
+  }).join('');
+}
+const stack = $('#stack');
+stack.innerHTML = skills.map(([name],i) =>
+  `<button id="group-${i}" aria-controls="skills-${i}" aria-expanded="false">${escapeText(name)}</button>`
+).join('') + '<div class="panels panel">' + skills.map(([name,list],i) =>
+  `<div id="skills-${i}" role="region" aria-labelledby="group-${i}"><h3>${escapeText(name)}</h3><div class="chips">${chips(list.split(', '))}</div><div class="tool-row">${skillIcons(i)}</div></div>`
+).join('') + '<p>Choose a category to see my skills.</p></div>';
+
+const groups = [...stack.querySelectorAll('button')];
+let pinned = 0;
+function expand(active) {
+  groups.forEach((button,i) => {
+    button.setAttribute('aria-expanded', active === i);
+    $('#skills-' + i).classList.toggle('visible', active === i);
+  });
+  $('.panels p').hidden = active !== -1;
+}
+expand(pinned);
+groups.forEach((button,i) => {
+  button.onpointerenter = event => {
+    if (event.pointerType === 'mouse') expand(i);
+  };
+  button.onfocus = () => { if (button.matches(':focus-visible')) expand(i); };
+  button.onclick = () => {
+    pinned = pinned === i ? -1 : i;
+    expand(pinned);
+  };
+});
+stack.onpointerleave = event => {
+  if (event.pointerType === 'mouse' && !stack.contains(document.activeElement)) expand(pinned);
+};
+stack.onfocusout = event => { if (!stack.contains(event.relatedTarget)) expand(pinned); };
+
+const cards = $('#cards');
+cards.innerHTML = projects.map(p => `
+  <article>
+    <img loading="lazy" class="cover" src="${p.cover}" alt="${escapeText(p.title)} overview">
+    ${p.video ? `<a class="video" href="${p.video}" target="_blank" rel="noopener" aria-label="Watch Demo for ${escapeText(p.title)} (opens in a new tab)">Watch Demo <span>↗</span></a>` : ''}
+    <h3>${escapeText(p.title)}</h3>
+    <p>${escapeText(p.summary)}</p>
+    <div class="chips">${chips(p.tags)}</div>
+    <a class="action" href="#project/${p.slug}" aria-label="View Use Case for ${escapeText(p.title)}">View Use Case</a>
+  </article>`).join('');
+
+const viewer = $('dialog');
+let current, position, opener;
+function showSlide(n) {
+  const slide = current.slides[n];
+  if (!slide) return;
+  position = n;
+  const launch = n === 0 && current.launch;
+  const link = launch ? `<a class="action launch" href="${launch.url}" target="_blank" rel="noopener">${launch.label}</a>` : '';
+  if ($('#slide').contains(document.activeElement)) $('#next').focus({preventScroll:true});
+  $('#slide').innerHTML = `<div class="art ${current.slug}"><img src="${slide.image}" alt="${escapeText(slide.alt)}" fetchpriority="high" draggable="false">${link}</div>`;
+  $('#notes p').textContent = slide.transcript;
+  $('#count').textContent = (n+1) + ' / ' + current.slides.length;
+  $('#prev').setAttribute('aria-disabled', n === 0);
+  $('#next').setAttribute('aria-disabled', n === current.slides.length-1);
+  [...$('#index').children].forEach((button,i) => button.setAttribute('aria-current', i === n));
+  $('.deck').scrollTop = 0;
+}
+let start;
+$('#slide').addEventListener('touchstart', event => {
+  start = event.touches.length === 1 ? event.touches[0] : null;
+}, {passive:true});
+$('#slide').addEventListener('touchend', event => {
+  if (!start || event.touches.length || window.visualViewport?.scale > 1) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - start.clientX;
+  if (Math.abs(dx) > Math.max(45, Math.abs(end.clientY - start.clientY)*1.5))
+    showSlide(position + (dx < 0 ? 1 : -1));
+  start = null;
+});
+function route() {
+  markSection();
+  const p = projects.find(item => location.hash === '#project/' + item.slug);
+  if (!p) {
+    if (viewer.open) {
+      viewer.close();
+      opener.focus();
+    }
+    return;
+  }
+  current = p;
+  opener = history.state?.fromSail ? document.getElementById("sail-case") : cards.querySelector('a[href="' + location.hash + '"]');
+  $('#caseName').textContent = p.title;
+  $('#notes').open = false;
+  $('#index').replaceChildren(...p.slides.map((s,i) => {
+    const button = document.createElement('button');
+    button.textContent = i+1;
+    button.setAttribute('aria-label', (i+1) + '. ' + s.alt);
+    button.onclick = () => showSlide(i);
+    return button;
+  }));
+  if (!viewer.open) viewer.showModal();
+  showSlide(0);
+}
+document.querySelector("main").addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#project/"]');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.pushState({fromCards:true, fromSail:link.id === 'sail-case'}, '', link.hash);
+  route();
+});
+function closeViewer() {
+  if (history.state?.fromCards) history.back();
+  else {
+    history.replaceState(null, '', '#projects');
+    route();
+    opener.scrollIntoView({block:"center"});
+  }
+}
+$('#closeCase').onclick = closeViewer;
+viewer.oncancel = event => { event.preventDefault(); closeViewer(); };
+$('#next').onclick = () => showSlide(position+1);
+$('#prev').onclick = () => showSlide(position-1);
+viewer.onkeydown = event => {
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault();
+    showSlide(position + (event.key === 'ArrowRight' ? 1 : -1));
+  }
+  if (event.key === 'Tab') {
+    const items = viewer.querySelectorAll('button,a,summary');
+    const first = items[0], last = items[items.length-1];
+    if (document.activeElement === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }
+};
+window.addEventListener('hashchange', route);
+route();
