@@ -125,8 +125,6 @@ small,.eyebrow {font-size:15px;font-weight:600;color:var(--muted)}
 .video:hover {background:#cde6ff;text-decoration:none}
 #cards .action {background:var(--accent-ink)}
 #cards .action:hover {background:#17395e}
-.video span {transition:transform 180ms}
-.video:hover span,.video:focus span {transform:translate(3px,-3px)}
 #cards h3 {margin-top:22px}
 #cards .video+h3 {margin-top:4px}
 #cards p {color:var(--muted)}
@@ -241,3 +239,9 @@ dialog[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:h
   .toolbar {padding:4px 0;font-size:14px;line-height:1.2}
   .controls {margin-top:4px;padding-top:4px}
 }
+
+.symbol {width:1em;height:1em;vertical-align:-.14em;pointer-events:none}
+#demo {width:min(94%,960px)}
+#demo[open] {grid-template-rows:auto minmax(0,1fr) auto}
+#demo video {width:100%;max-height:calc(94dvh - 110px);background:#000;display:block}
+#demo p {padding:10px}

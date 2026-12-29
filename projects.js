@@ -13,7 +13,7 @@ const projects = [
     ],
     "video": "assets/smart-monitoring-demo.mp4",
     "launch": {
-      "label": "Try this project ↗",
+      "label": "Try this project",
       "url": "https://platforminterfaces-production.up.railway.app/dashboard"
     },
     "slides": [
@@ -84,7 +84,7 @@ const projects = [
       "Gradio"
     ],
     "launch": {
-      "label": "Try this project ↗",
+      "label": "Try this project",
       "url": "https://huggingface.co/spaces/lele22e/insurance-fraud-detection-demo"
     },
     "slides": [
@@ -122,7 +122,7 @@ const projects = [
     ],
     "video": "assets/internatlas-demo.mp4",
     "launch": {
-      "label": "Try this project ↗",
+      "label": "Try this project",
       "url": "https://internatlas-1.onrender.com/"
     },
     "slides": [
@@ -159,7 +159,7 @@ const projects = [
       "Tableau"
     ],
     "launch": {
-      "label": "Explore the dashboard ↗",
+      "label": "Explore the dashboard",
       "url": "https://public.tableau.com/app/profile/rawan.asiri1839/viz/CustomerRetentionandChurnAnalytics/StartHere"
     },
     "slides": [

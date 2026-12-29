@@ -105,7 +105,7 @@ const cards = $('#cards');
 cards.innerHTML = projects.map(p => `
   <article>
     <img loading="lazy" class="cover" src="${p.cover}" alt="${escapeText(p.title)} overview">
-    ${p.video ? `<a class="video" href="${p.video}" target="_blank" rel="noopener" aria-label="Watch Demo for ${escapeText(p.title)} (opens in a new tab)">Watch Demo <span>↗</span></a>` : ''}
+    ${p.video ? `<button type="button" class="video" data-demo="${p.slug}" aria-haspopup="dialog" aria-label="Watch Demo for ${escapeText(p.title)}">Watch Demo</button>` : ''}
     <h3>${escapeText(p.title)}</h3>
     <p>${escapeText(p.summary)}</p>
     <div class="chips">${chips(p.tags)}</div>
@@ -119,7 +119,7 @@ function showSlide(n) {
   if (!slide) return;
   position = n;
   const launch = n === 0 && current.launch;
-  const link = launch ? `<a class="action launch" href="${launch.url}" target="_blank" rel="noopener">${launch.label}</a>` : '';
+  const link = launch ? `<a class="action launch" href="${launch.url}" target="_blank" rel="noopener">${escapeText(launch.label)} <svg class="symbol" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4H5M16 4v11"/></svg></a>` : '';
   if ($('#slide').contains(document.activeElement)) $('#next').focus({preventScroll:true});
   $('#slide').innerHTML = `<div class="art ${current.slug}"><img src="${slide.image}" alt="${escapeText(slide.alt)}" fetchpriority="high" draggable="false">${link}</div>`;
   $('#notes p').textContent = slide.transcript;
@@ -141,7 +141,46 @@ $('#slide').addEventListener('touchend', event => {
     showSlide(position + (dx < 0 ? 1 : -1));
   start = null;
 });
+const demo = $('#demo');
+const player = $('#demo video');
+let returnToDemo;
+function releaseVideo() {
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+}
+function closeDemo() {
+  releaseVideo();
+  demo.close();
+  returnToDemo?.focus({preventScroll:true});
+}
+function leaveDemo() {
+  closeDemo();
+  if (history.state?.demo) history.back();
+}
+$('#end-demo').onclick = leaveDemo;
+demo.oncancel = event => { event.preventDefault(); leaveDemo(); };
+player.onerror = () => { if (player.hasAttribute('src')) $('#demo p').hidden = false; };
+window.addEventListener('pagehide', releaseVideo);
+window.addEventListener('pageshow', e => { if (e.persisted && demo.open) route(); });
+cards.addEventListener('click', event => {
+  const button = event.target.closest('button[data-demo]');
+  if (!button) return;
+  history.pushState({demo:button.dataset.demo}, '', '#demo/' + button.dataset.demo);
+  route();
+  player.play().catch(() => {}); // Native controls remain available if Safari declines playback.
+});
 function route() {
+  const video = projects.find(p => p.video && location.hash === '#demo/' + p.slug && history.state?.demo === p.slug);
+  if (video) {
+    returnToDemo = cards.querySelector('[data-demo="' + video.slug + '"]');
+    $('#demo-name').textContent = video.title;
+    $('#demo p').hidden = true;
+    player.src = video.video;
+    demo.showModal();
+    return;
+  }
+  if (demo.open) closeDemo();
   markSection();
   const p = projects.find(item => location.hash === '#project/' + item.slug);
   if (!p) {
