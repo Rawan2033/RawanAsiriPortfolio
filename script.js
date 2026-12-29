@@ -239,3 +239,69 @@ viewer.onkeydown = event => {
 };
 window.addEventListener('hashchange', route);
 route();
+
+const header = $('header');
+function updateHeader() {
+  header.classList.toggle('scrolled', window.scrollY > 0);
+}
+updateHeader();
+window.addEventListener('scroll', updateHeader, {passive:true});
+
+// Observe cards in their natural layout so later project rows wait for scrolling.
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+if ('IntersectionObserver' in window && !motion.matches) {
+  const items = document.querySelectorAll(
+    'main section[id] > h2, .degree, .leadership, .features article, ' +
+    '#stack > button, #stack > .panels, #cards article, ' +
+    '#contact h2, .contact p, .contacts, #contact .bottom'
+  );
+  const nextStart = new WeakMap();
+  const observer = new IntersectionObserver(entries => {
+    const now = performance.now();
+    const entering = entries.filter(entry => entry.isIntersecting)
+      .sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    for (const {target} of entering) {
+      if (!target.classList.contains('reveal-pending')) continue;
+      observer.unobserve(target);
+      const section = target.closest('section, footer');
+      const start = Math.max(now, nextStart.get(section) || 0);
+      nextStart.set(section, start + 105);
+      target.style.setProperty('--delay', (start - now) + 'ms');
+      target.classList.replace('reveal-pending', 'revealed');
+    }
+  }, {rootMargin:'0px 0px -56px 0px'});
+
+  function showNow(item) {
+    observer.unobserve(item);
+    item.classList.remove('reveal-pending', 'revealed');
+    item.style.removeProperty('--delay');
+  }
+
+  // Skip only the landing viewport. Lower rows can still reveal independently.
+  function showDestination() {
+    const destination = document.querySelector('section:target, footer:target');
+    if (!destination) return;
+    const top = destination.getBoundingClientRect().top;
+    for (const item of items) {
+      if (destination.contains(item) && item.getBoundingClientRect().top - top < innerHeight) {
+        showNow(item);
+      }
+    }
+  }
+
+  document.addEventListener('focusin', event => {
+    const item = event.target.closest('.reveal-pending, .revealed');
+    if (item) showNow(item);
+  });
+  document.addEventListener('animationend', event => {
+    if (event.animationName === 'section-entry') showNow(event.target);
+  });
+  window.addEventListener('hashchange', showDestination);
+  motion.addEventListener('change', () => items.forEach(showNow), {once:true});
+
+  for (const item of items) {
+    observer.observe(item);
+    if (!item.matches(':focus-within')) item.classList.add('reveal-pending');
+  }
+  showDestination();
+}
